@@ -11,6 +11,7 @@
 | 骰子 | tools/dice.js | roll 2d6 / 骰子 / 翻硬币 | 骰子、硬币、随机数 |
 | 猜拳 | tools/rps.js | 猜拳 / 石头 / 剪刀 / 布 | 跟刺猬对决，输了会被记仇 |
 | Token 面板 | tools/token-stats.js | /stats / token消耗 | 按大模型 Provider 分组，今日/累计消耗 |
+| 激素系统（归档） | tools/hormones.js | —（后台模块，非指令） | 六项生理指标工厂（饱腹/困倦/无聊/多巴胺/血清素/皮质醇）；需主仓库手动接入，当前已下线 |
 
 ## 🔌 插件协议
 
@@ -20,7 +21,13 @@
 - match(text, ctx)：返回 true 表示处理这条消息
 - async handle(text, ctx)：返回字符串作为回复，返回 null 表示不处理
 
-ctx 包含：ws、chatId、isGroup、senderQQ、senderName、db、callV1、bili、hormones。
+ctx 包含：ws、chatId、isGroup、senderQQ、senderName、db、callV1、bili。
+
+## 🧬 后台模块（非指令插件）
+
+tools/ 下有些文件不是「指令插件」，而是后台模块（如 hormones.js）——它们没有 match/handle，插件加载器会自动跳过，不参与聊天调度。
+
+这类模块需要主仓库手动接入才能生效（当前激素系统已下线，代码仅归档备查）。
 
 ## 🚀 安装
 
